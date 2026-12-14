@@ -9,6 +9,7 @@ public class PlayFabLogin : MonoBehaviour
     [SerializeField] private TMP_InputField usernameInputField = default;
     [SerializeField] private TMP_InputField emailInputField = default;
     [SerializeField] private TMP_InputField passwordInputField = default;
+    [SerializeField] private GameObject matchmakerDisplay = default;
 
     public static string SessionTicket;
     public static string EntityId;
@@ -25,6 +26,7 @@ public class PlayFabLogin : MonoBehaviour
             SessionTicket = result.SessionTicket;
             EntityId = result.EntityToken.Entity.Id;
             signInDisplay.SetActive(false);
+            matchmakerDisplay.SetActive(true);
         }, error => 
         {
             Debug.LogError(error.GenerateErrorReport());
@@ -42,6 +44,7 @@ public class PlayFabLogin : MonoBehaviour
             SessionTicket = result.SessionTicket;
             EntityId = result.EntityToken.Entity.Id;
             signInDisplay.SetActive(false);
+            matchmakerDisplay.SetActive(true);
         }, error => 
         {
             Debug.LogError(error.GenerateErrorReport());
